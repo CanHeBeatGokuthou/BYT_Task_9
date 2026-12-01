@@ -46,9 +46,7 @@ public class Calculator {
 
         //throw new UnsupportedOperationException("Not implemented yet");
         double result = a-b;
-        if (result<0){
-            result = 0;
-        }
+
         return result;
     }
 
@@ -70,7 +68,10 @@ public class Calculator {
      */
     public double divide(double a, double b) {
         //throw new UnsupportedOperationException("Not implemented yet");
-        double result = Math.floorDiv((int)a,(int)b);
+        if (b == 0){
+            throw new IllegalArgumentException("Divide by zero");
+        }
+        double result = a/b;
         return result;
     }
 
@@ -81,7 +82,21 @@ public class Calculator {
      */
     public double power(double base, int exponent) {
         //throw new UnsupportedOperationException("Not implemented yet");
-        double result = Math.pow(base,exponent);
+        double result = 0;
+
+        if (base == 0 && exponent < 0) {
+            throw new IllegalArgumentException("Base is 0 and exponent is negative");
+        }
+
+        if (base == 0 && exponent ==0){
+            throw new IllegalArgumentException("Base and exponent equal 0");
+        } else if (exponent<=0) {
+            base = 1/base;
+            exponent = -exponent;
+        }
+
+
+        result = Math.pow(base,exponent);
         return result;
     }
 
@@ -92,6 +107,9 @@ public class Calculator {
      */
     public double sqrt(double x) {
         //throw new UnsupportedOperationException("Not implemented yet");
+        if (x<0){
+            throw new IllegalArgumentException("x should be greater than 0");
+        }
         double result = Math.sqrt(x);
         return result;
     }
@@ -104,6 +122,11 @@ public class Calculator {
     public long factorial(int n) {
 
         //throw new UnsupportedOperationException("Not implemented yet");
+        if (n<0){
+            throw new IllegalArgumentException("n must be >= 0");
+        } else if (n>20) {
+            throw new ArithmeticException("n must be <= 20");
+        }
         long result = 1;
         for (int i = 1; i <= n; i++) {
             result *= i;
