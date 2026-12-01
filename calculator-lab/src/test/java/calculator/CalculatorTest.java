@@ -2,6 +2,8 @@ package calculator;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -33,10 +35,19 @@ class CalculatorTest {
     void subtrackTwoNumbers(){assertEquals(10., calculator.subtract(15., 5.), DELTA);}
 
     @Test
-    void divideTwoNumbers(){assertEquals(2., calculator.divide(10., 5.), DELTA);}
+    void divideByZero(){
+        ArithmeticException exception = assertThrows(ArithmeticException.class, () -> calculator.divide(10., 0));
+        assertEquals("/ by zero", exception.getMessage());}
 
     @Test
-    void multiplyTwoNumbers(){assertEquals(50., calculator.multiply(10., 5.), DELTA);}
+    void divideTwoNumbers(){
+        assertEquals(2., calculator.divide(10., 5.), DELTA);
+    }
+    @ParameterizedTest
+    @CsvSource({"10.,5.", "25.,2.", "5.,10."})
+    void multiplyTwoNumbers(double num1, double num2){
+       assertEquals(50., calculator.multiply(num1, num2), DELTA);
+    }
 
     @Test
     void powerOfTwoNumbers() {assertEquals(4., calculator.power(2.,2), DELTA);}

@@ -31,7 +31,10 @@ public class Calculator {
      * Example: {@code add(2, 3) = 5}
      */
     public double add(double a, double b) {
-        throw new UnsupportedOperationException("Not implemented yet");
+
+        //throw new UnsupportedOperationException("Not implemented yet");
+        double result = a+b;
+        return result;
     }
 
     /**
@@ -40,7 +43,13 @@ public class Calculator {
      * Example: {@code subtract(5, 3) = 2}
      */
     public double subtract(double a, double b) {
-        throw new UnsupportedOperationException("Not implemented yet");
+
+        //throw new UnsupportedOperationException("Not implemented yet");
+        double result = a-b;
+        if (result<0){
+            result = 0;
+        }
+        return result;
     }
 
     /**
@@ -49,7 +58,9 @@ public class Calculator {
      * Example: {@code multiply(3, 4) = 12}
      */
     public double multiply(double a, double b) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        //throw new UnsupportedOperationException("Not implemented yet");
+        double result = a*b;
+        return result;
     }
 
     /**
@@ -58,7 +69,9 @@ public class Calculator {
      * Example: {@code divide(7, 2) = 3.5}
      */
     public double divide(double a, double b) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        //throw new UnsupportedOperationException("Not implemented yet");
+        double result = Math.floorDiv((int)a,(int)b);
+        return result;
     }
 
     /**
@@ -67,7 +80,9 @@ public class Calculator {
      * Example: {@code power(2, 3) = 8}
      */
     public double power(double base, int exponent) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        //throw new UnsupportedOperationException("Not implemented yet");
+        double result = Math.pow(base,exponent);
+        return result;
     }
 
     /**
@@ -76,7 +91,9 @@ public class Calculator {
      * Example: {@code sqrt(16) = 4}
      */
     public double sqrt(double x) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        //throw new UnsupportedOperationException("Not implemented yet");
+        double result = Math.sqrt(x);
+        return result;
     }
 
     /**
@@ -85,6 +102,12 @@ public class Calculator {
      * Example: {@code factorial(5) = 120}
      */
     public long factorial(int n) {
-        throw new UnsupportedOperationException("Not implemented yet");
+
+        //throw new UnsupportedOperationException("Not implemented yet");
+        long result = 1;
+        for (int i = 1; i <= n; i++) {
+            result *= i;
+        }
+        return result;
     }
 }
